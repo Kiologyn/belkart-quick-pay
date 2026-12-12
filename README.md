@@ -9,9 +9,13 @@ card yourself. The shortcut only saves you finding the app and tapping the card.
 
 Not affiliated with Belkart or the Belkart Pay app.
 
-## Install
+## Download
 
-Build the APK (or take it from a release) and install it on the phone. Then:
+Get `belkart-quick-pay-<version>.apk` from the [latest release](https://github.com/Kiologyn/belkart-quick-pay/releases/latest)
+and open it on the phone. Android will ask to allow installing apps from your browser or file manager the
+first time. Newer releases install over the old one.
+
+## Set up
 
 1. **Turn on the card tap.** Settings → Accessibility → Downloaded apps → "Оплата: нажатие на карту".
    Without it, Belkart Pay still opens, but you tap the card yourself.
@@ -23,8 +27,12 @@ Build the APK (or take it from a release) and install it on the phone. Then:
    ```
 
    Then long-press the "Оплата" icon → "Оплата: настройки" and pick the left or right corner.
-3. **Autostart (Xiaomi).** HyperOS clears unknown lock screen shortcuts at every boot. Turn on
-   Autostart in the app's system settings so the app can put its shortcut back.
+3. **Xiaomi permissions.** In the app's system settings turn on **Autostart** (HyperOS clears unknown
+   lock screen shortcuts at every boot, and the app puts its shortcut back) and, under Other permissions,
+   **Show on lock screen** (without it the corner only says "try again").
+
+From the lock screen it goes: tap the corner icon → unlock with your fingerprint → Belkart Pay's prompt
+appears → fingerprint again. The second touch is Belkart Pay's own confirmation.
 
 ## What it does
 
