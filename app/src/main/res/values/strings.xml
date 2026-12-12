@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Оплата</string>
+    <string name="settings_title">Оплата: настройки</string>
+    <string name="service_label">Оплата: нажатие на карту</string>
+    <string name="service_description">После нажатия на ярлык «Оплата» открывает Belkart Pay и нажимает на карту, чтобы сразу появился запрос отпечатка. Читает только окна Belkart Pay и только несколько секунд после нажатия на ярлык.</string>
+    <string name="no_belkart">Belkart Pay не установлен</string>
+    <string name="enable_service">Включите «Оплата: нажатие на карту» в специальных возможностях</string>
+</resources>
