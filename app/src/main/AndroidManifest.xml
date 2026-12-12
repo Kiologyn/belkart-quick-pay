@@ -19,13 +19,15 @@
         android:label="@string/app_name"
         android:supportsRtl="false">
 
-        <!-- Одно нажатие: открыть Belkart Pay и нажать на карту. -->
+        <!-- Одно нажатие: открыть Belkart Pay и нажать на карту. showWhenLocked:
+             ярлык HyperOS открывается поверх экрана блокировки; MIUI ещё требует
+             разрешение «Показ на экране блокировки» (op 10020). -->
         <activity
             android:name=".PayActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:launchMode="singleTask"
-            android:noHistory="true"
+            android:showWhenLocked="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>

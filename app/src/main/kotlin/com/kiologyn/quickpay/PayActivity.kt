@@ -1,6 +1,7 @@
 package com.kiologyn.quickpay
 
 import android.app.Activity
+import android.app.KeyguardManager
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -20,6 +21,25 @@ class PayActivity : Activity() {
             finish()
             return
         }
+        val keyguard = getSystemService(KeyguardManager::class.java)
+        if (keyguard?.isKeyguardLocked != true) {
+            open(launch)
+            return
+        }
+        // С экрана блокировки HyperOS открывает ярлык поверх него
+        // (showWhenLocked); Belkart Pay так не умеет, поэтому сначала
+        // разблокировка: отпечаток или код телефона.
+        keyguard.requestDismissKeyguard(
+            this,
+            object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() = open(launch)
+                override fun onDismissCancelled() = finish()
+                override fun onDismissError() = finish()
+            },
+        )
+    }
+
+    private fun open(launch: Intent) {
         if (!CardClickService.isEnabled(this)) {
             // Без службы приложение всё равно откроется, но на карту придётся нажать самому.
             Toast.makeText(this, R.string.enable_service, Toast.LENGTH_LONG).show()
